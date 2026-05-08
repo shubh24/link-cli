@@ -9,7 +9,6 @@ import { createReportCli } from './commands/report';
 import { createShippingAddressCli } from './commands/shipping-address';
 import { createSpendRequestCli } from './commands/spend-request';
 import { createUserInfoCli } from './commands/user-info';
-import { createReportCli } from './commands/report';
 import { createWebBotAuthCli } from './commands/web-bot-auth';
 import { ResourceFactory } from './utils/resource-factory';
 import {
@@ -89,9 +88,6 @@ cli.command(
   createWebBotAuthCli(() => factory.createWebBotAuthResource(), authStorage),
 );
 cli.command(createReportCli(() => factory.createReportResource(), authStorage));
-cli.command(
-  createReportCli(() => factory.createReportResource(), authStorage),
-);
 cli.command(
   createDemoCli(
     authRepo,
